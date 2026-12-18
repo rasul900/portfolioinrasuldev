@@ -7,7 +7,7 @@ import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { motion } from "framer-motion";
 import { useUIStore } from "@/store/ui";
 import { Button } from "@/components/ui/button";
-import dynamic from "next/dynamic";
+import { HeroCharacter } from "@/components/home/hero-character";
 import { SITE, TYPEWRITER_ROLES } from "@/lib/constants";
 import { Camera, ChevronDown, Code, Mail, Send } from "lucide-react";
 
@@ -19,8 +19,6 @@ const SOCIAL = [
 ];
 
 gsap.registerPlugin(ScrollTrigger);
-
-const HeroTechScene = dynamic(() => import("@/components/three/hero-tech-scene"), { ssr: false });
 
 const TITLE = "DEV";
 
@@ -174,12 +172,7 @@ export function HeroSection() {
 
           </div>
 
-          <div className="relative -mx-6 mt-6 h-[380px] sm:h-[460px] lg:absolute lg:inset-0 lg:m-0 lg:h-auto">
-            <HeroTechScene />
-            <p className="pointer-events-none absolute bottom-4 left-1/2 -translate-x-1/2 whitespace-nowrap rounded-md border border-[#38e1ff]/25 bg-black/40 px-3 py-1 font-mono text-[11px] text-[#9fe9f7]/80 backdrop-blur lg:bottom-24 lg:left-auto lg:right-[22%] lg:translate-x-0">
-              <span className="text-[#38e1ff]">$</span> robotni bosing — scan / deploy
-            </p>
-          </div>
+          <HeroCharacter />
 
           <div
             data-hero-reveal
