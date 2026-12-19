@@ -77,30 +77,32 @@ export function LoadingScreen() {
 
         <div className="loading-progress mt-12 md:mt-16">
           <div className="flex items-end gap-1">
-            <span className="font-mono text-4xl font-bold tabular-nums text-[#f5a623] md:text-5xl">
+            <span className="font-mono text-4xl font-bold tabular-nums text-[#d97757] md:text-5xl">
               {progress}
             </span>
             <span className="mb-1 text-lg text-white/35 md:text-xl">%</span>
           </div>
           <div className="mt-4 h-px w-48 overflow-hidden bg-white/10 md:w-56">
             <div
-              className="h-full origin-left bg-[#f5a623] transition-transform duration-150"
+              className="h-full origin-left bg-[#d97757] transition-transform duration-150"
               style={{ transform: `scaleX(${progress / 100})` }}
             />
           </div>
         </div>
       </div>
 
-      <div className="loading-character pointer-events-none absolute right-0 bottom-0 h-[62vh] w-[min(95vw,580px)] md:h-[78vh] md:w-[min(58vw,720px)]">
+      <div className="loading-character pointer-events-none absolute right-0 bottom-0 h-[70vh] w-[min(95vw,560px)] md:h-[88vh] md:w-[min(52vw,700px)]">
+        <div aria-hidden className="intro-portrait-aura" />
         <Image
-          src="/loading-hero.png"
+          src="/intro-portrait.webp"
           alt=""
           fill
           priority
           unoptimized
-          className="object-contain object-bottom object-right"
-          sizes="(max-width: 768px) 95vw, 720px"
+          className="intro-portrait-img object-contain object-bottom"
+          sizes="(max-width: 768px) 95vw, 700px"
         />
+        <div aria-hidden className="intro-portrait-fade" />
       </div>
     </div>
   );
