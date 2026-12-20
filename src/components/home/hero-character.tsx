@@ -52,6 +52,7 @@ export function HeroCharacter() {
   const lastActionRef = useRef(0);
   const baseRef = useRef<PoseKey>("idle");
   const reduce = useReducedMotion();
+  const portraitReady = useUIStore((st) => st.portraitReady);
 
   const mx = useMotionValue(0);
   const my = useMotionValue(0);
@@ -71,7 +72,7 @@ export function HeroCharacter() {
 
   // Intro wave once the loading screen is done, then settle into the base pose
   useEffect(() => {
-    const delay = useUIStore.getState().loadingComplete || reduce ? 600 : 4300;
+    const delay = useUIStore.getState().loadingComplete || reduce ? 600 : 5100;
     const t1 = window.setTimeout(() => show("wave", 2600), delay);
     const t2 = window.setTimeout(() => {
       baseRef.current = "idle";
@@ -131,7 +132,7 @@ export function HeroCharacter() {
   };
 
   return (
-    <div className="relative mx-auto h-[520px] w-full max-w-[560px] sm:h-[600px] lg:absolute lg:top-16 lg:right-[3%] lg:bottom-0 lg:mx-0 lg:h-auto lg:w-[46%] lg:max-w-none">
+    <div className={`relative mx-auto h-[520px] w-full max-w-[560px] sm:h-[600px] lg:absolute lg:top-16 lg:right-[3%] lg:bottom-0 lg:mx-0 lg:h-auto lg:w-[46%] lg:max-w-none transition-opacity duration-500 ${portraitReady ? "opacity-100" : "opacity-0"}`}>
       {/* cursor-following halo */}
       <motion.div
         aria-hidden
@@ -151,7 +152,7 @@ export function HeroCharacter() {
       ))}
 
       {/* character */}
-      <div className="absolute inset-0 z-10 [perspective:1100px]">
+      <div id="hero-portrait-target" className="absolute inset-0 z-10 [perspective:1100px]">
         <motion.button
           type="button"
           aria-label="Personaj bilan oʻynash — bosing"
