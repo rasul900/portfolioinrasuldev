@@ -1111,3 +1111,23 @@ body {
   .hero-btn, .hero-btn:hover { transform: none; }
   .term-caret { animation: none; }
 }
+
+/* Intro scene: black stage, Claude-orange rim light + soft shadow */
+.intro-portrait-aura {
+  position: absolute;
+  inset: 8% 0 0 0;
+  background: radial-gradient(ellipse 55% 60% at 50% 45%, rgba(217, 119, 87, 0.22), transparent 70%);
+  filter: blur(30px);
+}
+
+.intro-portrait-img {
+  filter: drop-shadow(0 0 1.5px #e8896a) drop-shadow(0 0 10px rgba(217, 119, 87, 0.55))
+    drop-shadow(0 0 34px rgba(217, 119, 87, 0.28)) drop-shadow(0 22px 28px rgba(0, 0, 0, 0.75));
+}
+
+.intro-portrait-fade {
+  position: absolute;
+  inset: auto 0 0 0;
+  height: 22%;
+  background: linear-gradient(to top, #000 8%, transparent);
+}
