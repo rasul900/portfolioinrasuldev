@@ -3,6 +3,7 @@
 import { useCartStore } from "@/store/cart";
 import { Button } from "@/components/ui/button";
 import { formatPrice } from "@/lib/utils";
+import { CartDrawIcon } from "@/components/scenes/cart-draw-icon";
 import { Footer } from "@/components/layout/footer";
 import Image from "next/image";
 import Link from "next/link";
@@ -17,7 +18,7 @@ export default function CartPage() {
   return (
     <>
       <div className="mx-auto max-w-3xl px-6 pt-28 pb-32">
-        <h1 className="font-display mb-8 text-4xl font-bold">Savat</h1>
+        <div className="mb-8 flex items-center gap-4"><CartDrawIcon /><h1 className="font-display text-4xl font-bold">Savat</h1></div>
         {items.length === 0 ? (
           <div className="text-center">
             <p className="text-slate mb-6">Savat bo&apos;sh</p>
@@ -26,8 +27,8 @@ export default function CartPage() {
         ) : (
           <>
             <ul className="space-y-4">
-              {items.map((item) => (
-                <li key={`${item.productId}-${item.size}-${item.color}`} className="glass flex gap-4 rounded-xl p-4">
+              {items.map((item, idx) => (
+                <li key={`${item.productId}-${item.size}-${item.color}`} style={{ "--i": idx } as React.CSSProperties} className="scene-slide glass flex gap-4 rounded-xl p-4">
                   <Image src={item.image} alt={item.name} width={80} height={80} className="h-20 w-20 rounded-lg object-cover" />
                   <div className="flex-1">
                     <h3 className="font-medium">{item.name}</h3>

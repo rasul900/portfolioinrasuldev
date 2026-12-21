@@ -44,7 +44,7 @@ export function ProductDetail({ product }: { product: Product }) {
       <div className="mx-auto max-w-7xl px-6 pt-28 pb-32">
         <div className="grid gap-12 lg:grid-cols-2">
           <div>
-            <div className="overflow-hidden rounded-2xl">
+            <div className="scene-circle overflow-hidden rounded-2xl">
               <Image
                 src={product.images[activeImage]}
                 alt={product.name}
@@ -74,7 +74,7 @@ export function ProductDetail({ product }: { product: Product }) {
                 {product.badge}
               </span>
             )}
-            <h1 className="font-display text-4xl font-bold">{product.name}</h1>
+            <h1 style={{ "--d": "700ms" } as React.CSSProperties} className="scene-fade font-display text-4xl font-bold">{product.name}</h1>
             <div className="mt-2 flex items-center gap-2">
               {Array.from({ length: 5 }).map((_, i) => (
                 <Star
@@ -85,7 +85,7 @@ export function ProductDetail({ product }: { product: Product }) {
               <span className="text-slate text-sm">({product.reviews.length} sharh)</span>
             </div>
             <p className="text-slate mt-4">{product.description}</p>
-            <div className="mt-6 text-3xl font-bold text-glow">{formatPrice(price)}</div>
+            <div style={{ "--d": "1000ms" } as React.CSSProperties} className="scene-fade mt-6 text-3xl font-bold text-glow">{formatPrice(price)}</div>
 
             <div className="mt-8">
               <label className="mb-2 block text-sm">O&apos;lcham</label>

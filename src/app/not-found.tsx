@@ -1,6 +1,7 @@
 "use client";
 import React from "react";
 import Link from "next/link";
+import { Glitch404 } from "@/components/scenes/glitch-404";
 
 export default function NotFound() {
   return (
@@ -59,18 +60,8 @@ export default function NotFound() {
           Xato 404
         </div>
 
-        {/* 404 number */}
-        <h1
-          className="mb-1 text-[88px] font-black leading-none tracking-[-4px]"
-          style={{
-            background: "linear-gradient(160deg, #fff 30%, #555 100%)",
-            WebkitBackgroundClip: "text",
-            WebkitTextFillColor: "transparent",
-            backgroundClip: "text",
-          }}
-        >
-          404
-        </h1>
+        {/* 404 number — drawn */}
+        <Glitch404 />
 
         {/* Title */}
         <h2 className="mb-2 text-[22px] font-bold tracking-[-0.5px] text-white">

@@ -1,6 +1,7 @@
 import { notFound } from "next/navigation";
 import { projects } from "@/data/projects";
 import { ProjectDetail } from "@/components/projects/project-detail";
+import { CurtainScene } from "@/components/scenes/curtain-scene";
 import { Footer } from "@/components/layout/footer";
 
 export async function generateStaticParams() {
@@ -25,6 +26,7 @@ export default async function ProjectPage({ params }: { params: Promise<{ slug: 
 
   return (
     <main className="min-h-screen bg-[#0a0908] pt-20">
+      <CurtainScene />
       <ProjectDetail project={project} prev={prev} next={next} />
       <Footer />
     </main>

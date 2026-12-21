@@ -41,9 +41,10 @@ export default function ShopPage() {
         <div className="mx-auto max-w-7xl">
           <section className="shop-hero relative overflow-hidden rounded-[2rem] px-6 py-12 md:px-12 md:py-16">
             <div className="shop-hero-grid" aria-hidden />
+            <div className="scene-scan" aria-hidden />
             <div className="relative z-10 max-w-2xl">
               <p className="mb-5 flex items-center gap-2 font-mono text-xs uppercase tracking-[0.28em] text-[#e1c59d]"><Sparkles className="h-4 w-4" /> RASUL DEV / SHOP 01</p>
-              <h1 className="font-display text-5xl font-bold leading-[0.95] tracking-tight md:text-7xl">Kod yozish uchun <span className="text-glow">o&apos;ziga xos</span> buyumlar.</h1>
+              <h1 style={{ "--d": "200ms" } as React.CSSProperties} className="scene-fade font-display text-5xl font-bold leading-[0.95] tracking-tight md:text-7xl">Kod yozish uchun <span className="text-glow">o&apos;ziga xos</span> buyumlar.</h1>
               <p className="text-slate mt-6 max-w-lg text-base leading-7 md:text-lg">Developerlar uchun tanlangan premium kolleksiya. Har bir detal — ish stolingizga xarakter qo&apos;shish uchun.</p>
               <div className="mt-8 flex flex-wrap items-center gap-4 text-sm text-white/65"><span>4 ta kolleksiya</span><span className="h-1 w-1 rounded-full bg-[#c9a87c]" /><span>O&apos;zbekistonga yetkazib berish</span></div>
             </div>
@@ -62,7 +63,7 @@ export default function ShopPage() {
           <div className="mt-12 flex items-end justify-between"><div><p className="font-mono text-xs uppercase tracking-[0.25em] text-white/40">Kolleksiya</p><h2 className="font-display mt-2 text-3xl font-bold">Tanlangan mahsulotlar</h2></div><Link href="/cart" className="shop-cart-link"><ShoppingBag className="h-4 w-4" /> Savat {itemCount > 0 && <span>{itemCount}</span>}</Link></div>
 
           <section className="mt-7 grid gap-5 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
-            {visibleProducts.map((product, index) => <article key={product.slug} className={`shop-product-card ${index === 0 ? "sm:col-span-2 lg:col-span-2" : ""}`}>
+            {visibleProducts.map((product, index) => <article key={product.slug} style={{ "--i": index } as React.CSSProperties} className={`scene-pop shop-product-card ${index === 0 ? "sm:col-span-2 lg:col-span-2" : ""}`}>
               <Link href={`/shop/${product.slug}`} className="block">
                 <div className={`shop-product-image ${index % 3 === 1 ? "shop-product-image-alt" : ""}`}><Image src={product.images[0]} alt={product.name} fill sizes="(max-width: 768px) 100vw, 25vw" className="object-cover transition duration-700 group-hover:scale-105" />{product.badge && <span className="shop-badge">{product.badge}</span>}<span className="shop-product-index">0{index + 1}</span></div>
                 <div className="mt-5 flex items-start justify-between gap-3"><div><p className="font-mono text-[10px] uppercase tracking-[0.2em] text-white/40">{product.category}</p><h3 className="font-display mt-2 text-xl font-bold">{product.name}</h3></div><ArrowRight className="mt-1 h-5 w-5 text-white/45 transition-transform group-hover:translate-x-1" /></div>

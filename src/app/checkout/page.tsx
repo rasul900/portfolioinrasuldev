@@ -111,10 +111,12 @@ export default function CheckoutPage() {
       <div className="mx-auto max-w-3xl px-6 pt-28 pb-32">
         <h1 className="font-display mb-8 text-4xl font-bold">Checkout</h1>
 
-        <div className="mb-12 flex justify-between">
+        <div className="relative mb-12 flex justify-between">
+          <span aria-hidden className="scene-line-x absolute top-4 right-4 left-4 h-px bg-white/10" />
+          <span aria-hidden className="absolute top-4 left-4 h-px bg-[#d97757] shadow-[0_0_10px_#d97757] transition-[width] duration-700 ease-out" style={{ width: `calc((100% - 2rem) * ${step / (steps.length - 1)})` }} />
           {steps.map((s, i) => (
-            <div key={s} className={`flex items-center gap-2 text-sm ${i <= step ? "text-glow" : "text-slate"}`}>
-              <span className={`flex h-8 w-8 items-center justify-center rounded-full border ${i <= step ? "border-azure bg-azure/20" : "border-white/10"}`}>
+            <div key={s} style={{ "--d": `${300 + i * 150}ms` } as React.CSSProperties} className={`scene-fade relative flex items-center gap-2 bg-[#0a0908] text-sm ${i <= step ? "text-glow" : "text-slate"}`}>
+              <span className={`flex h-8 w-8 items-center justify-center rounded-full border ${i === step ? "scene-ping" : ""} ${i <= step ? "border-azure bg-azure/20" : "border-white/10"}`}>
                 {i < step ? <Check className="h-4 w-4" /> : i + 1}
               </span>
               <span className="hidden sm:inline">{s}</span>
