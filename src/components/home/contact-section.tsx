@@ -27,7 +27,7 @@ const schema = z.object({
 type FormData = z.infer<typeof schema>;
 
 const contacts = [
-  { icon: MessageCircle, label: "Telegram", value: "@rasuldev", href: SITE.telegram, hint: "Tez javob", color: "#2CA5E0" },
+  { icon: MessageCircle, label: "Telegram", value: "@khhrl", href: SITE.telegram, hint: "Tez javob", color: "#2CA5E0" },
   { icon: Camera, label: "Instagram", value: "@rasuldev", href: SITE.instagram, hint: "Loyihalar", color: "#E1306C" },
   { icon: Code, label: "GitHub", value: "rasuldev", href: SITE.github, hint: "Kod", color: "#238636" },
   { icon: Mail, label: "Email", value: SITE.email, href: `mailto:${SITE.email}`, hint: "Rasmiy", color: "#3B82F6" },
